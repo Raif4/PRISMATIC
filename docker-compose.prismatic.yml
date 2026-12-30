@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+services:
+  cvat_server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+  cvat_ui:
+    image: prismatic/ui:local
+    build:
+      context: .
+      dockerfile: Dockerfile.ui

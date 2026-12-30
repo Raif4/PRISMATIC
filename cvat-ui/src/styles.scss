@@ -1,0 +1,433 @@
+// Copyright (C) 2020-2022 Intel Corporation
+// Copyright (C) CVAT.ai Corporation
+//
+// SPDX-License-Identifier: MIT
+
+@import './base';
+
+hr {
+    border: none;
+    border-top: 1px solid $objects-bar-tabs-color;
+    height: 1px;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.cvat-spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cvat-disconnected {
+    font-size: 36px;
+}
+
+.cvat-server-unavailable {
+    max-width: 720px;
+    width: calc(100vw - 48px);
+    text-align: center;
+}
+
+.cvat-server-unavailable-title {
+    font-size: 18px;
+}
+
+.cvat-server-unavailable-content {
+    line-height: 1.5;
+    width: 100%;
+}
+
+.cvat-server-unavailable-message {
+    margin-bottom: $grid-unit-size * 2;
+}
+
+.cvat-health-check-error {
+    text-align: left;
+}
+
+.cvat-health-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: $grid-unit-size;
+    width: 100%;
+}
+
+.cvat-health-check-item {
+    align-items: flex-start;
+    display: flex;
+    gap: $grid-unit-size;
+}
+
+.cvat-health-check-icon {
+    color: $danger-icon-color;
+    font-size: 16px;
+    margin-top: $grid-unit-size;
+}
+
+.cvat-health-check-status {
+    display: block;
+}
+
+.cvat-spinner-container {
+    position: absolute;
+    background: $background-color-1;
+    opacity: 0.5;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    top: 0;
+    left: 0;
+}
+
+.cvat-notification-link {
+    padding: 0;
+    display: inline;
+    height: auto;
+
+    span {
+        display: inline;
+    }
+}
+
+.cvat-not-found {
+    margin: 10% 25%;
+}
+
+.cvat-text-color {
+    color: $text-color;
+}
+
+.cvat-title {
+    font-weight: 400;
+    font-size: 21px;
+    color: $text-color;
+    padding-top: 5px;
+}
+
+.cvat-menu-icon {
+    font-size: 16px;
+    align-self: center;
+}
+
+.ant-slider {
+    > .ant-slider-track {
+        background-color: $slider-color;
+    }
+
+    > .ant-slider-handle {
+        border-color: $slider-color;
+    }
+}
+
+.ant-notification {
+    top: $header-height !important;
+    right: 0 !important;
+    margin-right: 0;
+}
+
+.cvat-info-circle-icon {
+    color: $info-icon-color;
+}
+
+.cvat-danger-circle-icon {
+    color: $danger-icon-color;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    min-width: 0;
+}
+
+#layout-grid {
+    overflow: hidden;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.cvat-cloud-storage-select-provider {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+
+    > svg {
+        margin-right: $grid-unit-size;
+    }
+}
+
+.cvat-divider {
+    margin: $grid-unit-size * 0.5 0;
+}
+
+.cvat-advanced-configuration-wrapper {
+    .ant-collapse-item > .ant-collapse-header {
+        align-items: center;
+    }
+
+    .cvat-title {
+        padding-top: 0;
+    }
+}
+
+.ant-notification-notice {
+    p {
+        margin-bottom: 0;
+    }
+}
+
+.query-builder-container {
+    .query-builder {
+        margin: $grid-unit-size;
+
+        .group {
+            background: none !important;
+            border: none !important;
+        }
+
+        /* stylelint-disable selector-class-pattern */
+        .group--header {
+            display: flex;
+            justify-content: space-between;
+
+            &::before {
+                left: 10px !important;
+            }
+        }
+
+        .rule.group-or-rule {
+            display: flex;
+            background: none !important;
+            border: none !important;
+
+            .rule--body {
+                display: flex;
+                row-gap: $grid-unit-size;
+
+                .rule--field {
+                    > .ant-select {
+                        min-width: $grid-unit-size * 16 !important;
+                    }
+                }
+
+                .rule--operator {
+                    margin-right: $grid-unit-size;
+
+                    > .ant-select {
+                        width: $grid-unit-size * 7 !important;
+                    }
+                }
+
+                .rule--value {
+                    .ant-select {
+                        min-width: $grid-unit-size * 15 !important;
+                    }
+
+                    .ant-picker {
+                        width: $grid-unit-size * 15 !important;
+                    }
+                }
+            }
+            /* stylelint-enable selector-class-pattern */
+        }
+    }
+}
+
+.cvat-settings-tooltip {
+    margin-left: $grid-unit-size;
+}
+
+.cvat-settings-tooltip-inner {
+    span {
+        display: block;
+        color: white;
+    }
+
+    div:not(:last-child) {
+        margin-bottom: $grid-unit-size * 2;
+    }
+}
+
+.cvat-item-selected {
+    border: 2px solid $border-color-hover !important;
+}
+
+.cvat-item-list-selected {
+    user-select: none;
+}
+
+.cvat-bulk-progress-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255,255,255,70%);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.cvat-bulk-progress-message {
+    margin-top: $grid-unit-size * 3;
+    font-size: 18px;
+    color: #333;
+    min-height: $grid-unit-size * 3;
+}
+
+.cvat-bulk-progress-cancel {
+    margin-top: $grid-unit-size * 3;
+}
+
+.cvat-bulk-wrapper {
+    width: 100%;
+
+    &.cvat-shift-selecting {
+        user-select: none;
+
+        * {
+            user-select: none !important;
+        }
+    }
+}
+
+.cvat-jobs-export-csv-button,
+.cvat-tasks-export-csv-button,
+.cvat-projects-export-csv-button {
+    margin-top: 0.5 * $grid-unit-size;
+}
+
+
+body {
+    background: #10131c;
+    color: #e5e9f4;
+    font-family: 'Segoe UI', Inter, system-ui, sans-serif;
+}
+
+:focus-visible {
+    outline: 2px solid #8294ff;
+    outline-offset: 2px;
+}
+
+.prismatic-workspace-heading {
+    display: flex;
+    flex-direction: column;
+    flex: none;
+    gap: 5px;
+    padding: 24px 24px 12px;
+
+    h1 {
+        margin: 0;
+        color: #f1f3ff;
+        font-size: 28px;
+        line-height: 1.25;
+        font-weight: 650;
+        letter-spacing: -0.035em;
+    }
+
+    p {
+        margin: 0;
+        color: #a6b0c5;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+}
+
+.cvat-resource-card {
+    border-color: #30394c;
+    border-radius: 12px;
+    background: #191e2b;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+    &:hover {
+        border-color: #6476b9;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 22%);
+    }
+
+    .ant-card-body {
+        padding: 12px 16px;
+    }
+
+    .cvat-resource-card-media, .cvat-empty-preview {
+        background: linear-gradient(135deg, #20283a, #181e2b);
+    }
+
+    .cvat-resource-card-id {
+        background: rgba(20, 25, 37, 90%);
+        color: #d5dcef;
+        box-shadow: none;
+    }
+
+    .cvat-resource-card-title {
+        font-weight: 600;
+    }
+}
+
+.ant-modal .ant-modal-content, .ant-popover .ant-popover-inner {
+    border: 1px solid #354055;
+    border-radius: 12px;
+}
+
+.ant-btn-primary:not(:disabled) {
+    color: #10131c;
+    font-weight: 600;
+}
+
+.ant-empty .ant-empty-description {
+    color: #a6b0c5;
+}
+
+.cvat-annotation-header, .cvat-canvas-controls-sidebar, .cvat-objects-sidebar {
+    border-color: #354055;
+}
+
+@media (max-width: 900px) {
+    .cvat-resource-card-list-row {
+        flex-wrap: wrap;
+        gap: 8px 0;
+
+        > .cvat-resource-card-list-column {
+            flex: 0 0 50%;
+            max-width: 50%;
+            padding: 0 4px;
+        }
+    }
+
+    .cvat-resource-top-bar-wrapper > .ant-col,
+    .cvat-resource-top-bar-wrapper > .ant-col > div {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .cvat-resource-card-list-row > .cvat-resource-card-list-column {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+.cvat-empty-projects-list, .cvat-empty-tasks-list, .cvat-empty-jobs-list {
+    .ant-empty-image {
+        opacity: 0.75;
+    }
+
+    .ant-empty-description {
+        line-height: 1.7;
+
+        strong {
+            color: #e5e9f4;
+        }
+    }
+}
