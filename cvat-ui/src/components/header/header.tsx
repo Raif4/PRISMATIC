@@ -226,7 +226,8 @@ function HeaderComponent(props: Props): JSX.Element {
     const { pathname } = useLocation();
     const workspacePath = normalizeResourcePath(pathname);
     const { setBreadcrumbTarget, showWorkspaceLinks, setShowWorkspaceLinks } = useHeaderBreadcrumb();
-    const isCompact = !showWorkspaceLinks;
+    const isResourceDetail = /^\/(projects|tasks)\/\d+$/.test(workspacePath);
+    const isCompact = !showWorkspaceLinks || isResourceDetail;
 
     useLayoutEffect(() => {
         // The task breadcrumb chooses the layout based on access to its parent project.
@@ -465,7 +466,9 @@ function HeaderComponent(props: Props): JSX.Element {
     }
 
     return (
-        <Layout.Header className={isCompact ? 'cvat-header prismatic-compact' : 'cvat-header prismatic-sidebar'}>
+        <Layout.Header className={isCompact
+            ? `cvat-header prismatic-compact${showWorkspaceLinks ? ' cvat-header-workspace' : ''}`
+            : 'cvat-header prismatic-sidebar'}>
             <GlobalHotKeys keyMap={subKeyMap(componentShortcuts, keyMap)} handlers={handlers} />
             <Link to='/tasks' className='cvat-header-brand' aria-label='PRISMATIC home'>
                 <CVATLogo />
@@ -481,7 +484,7 @@ function HeaderComponent(props: Props): JSX.Element {
                         className={`cvat-header-${key}-button cvat-header-button`}
                         aria-current={workspacePath === `/${key}` || workspacePath.startsWith(`/${key}/`) ? 'page' : undefined}
                         aria-label={label}
-                        icon={navigationIcons[key]}
+                        icon={!isCompact ? navigationIcons[key] : undefined}
                         href={href}
                         target={target}
                         rel={rel}

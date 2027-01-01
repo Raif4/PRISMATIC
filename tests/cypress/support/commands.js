@@ -44,11 +44,19 @@ Cypress.Commands.add('activateCanvasShape', (selector) => {
             const shapeTagName = tagName(shape);
             const bbox = shape.getBBox();
 
+            if (shapeTagName === 'polygon' && shape.points.length) {
+                // Pick an interior point so hit testing is stable at fractional screen coordinates.
+                const point = shape.ownerSVGElement.createSVGPoint();
+                for (let i = 0; i < shape.points.length; i++) {
+                    point.x += shape.points[i].x / shape.points.length;
+                    point.y += shape.points[i].y / shape.points.length;
+                }
+                if (shape.isPointInFill(point)) return { x: point.x, y: point.y };
+            }
+
             if (['polygon', 'polyline'].includes(shapeTagName) && shape.points.length) {
-                return {
-                    x: shape.points[0].x,
-                    y: shape.points[0].y,
-                };
+                const point = shape.getPointAtLength(shape.getTotalLength() / 2);
+                return { x: point.x, y: point.y };
             }
 
             if (shapeTagName === 'g') {
@@ -1672,8 +1680,8 @@ Cypress.Commands.add('shapeRotate', (shape, expectedRotateDeg, pressShift = fals
         cy.document().then((doc) => {
             const modShapeIdString = shape.substring(1); // Remove "#" from the shape id string
             const shapeTransformMatrix = decomposeMatrix(doc.getElementById(modShapeIdString).getCTM());
-            cy.get('#cvat_canvas_text_content').should('contain.text', `${shapeTransformMatrix}°`);
-            expect(`${shapeTransformMatrix}°`).to.be.equal(`${expectedRotateDeg}°`);
+            cy.get('#cvat_canvas_text_content').should('contain.text', `${shapeTransformMatrix}Â°`);
+            expect(`${shapeTransformMatrix}Â°`).to.be.equal(`${expectedRotateDeg}Â°`);
         });
         cy.get('#root').trigger('mouseup');
     });

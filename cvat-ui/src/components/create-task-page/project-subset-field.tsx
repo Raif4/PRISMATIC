@@ -4,6 +4,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Autocomplete from 'antd/lib/auto-complete';
+import notification from 'antd/lib/notification';
 
 import config from 'config';
 import { getCore } from 'cvat-core-wrapper';
@@ -31,9 +32,10 @@ export default function ProjectSubsetField(props: Props): JSX.Element {
     const [internalSubsets, setInternalSubsets] = useState<Set<string>>(new Set());
 
     useEffect(() => {
+        let active = true;
         if (!projectSubsets && projectId) {
             core.projects.get({ id: projectId }).then((response: ProjectPartialWithSubsets[]) => {
-                if (response.length) {
+                if (active && response.length) {
                     const [project] = response;
                     setInternalSubsets(
                         new Set([
@@ -42,6 +44,13 @@ export default function ProjectSubsetField(props: Props): JSX.Element {
                             ...project.subsets,
                         ]),
                     );
+                }
+            }).catch((error: unknown) => {
+                if (active) {
+                    notification.error({
+                        message: 'Could not load project subsets',
+                        description: error instanceof Error ? error.message : String(error),
+                    });
                 }
             });
         } else {
@@ -53,6 +62,7 @@ export default function ProjectSubsetField(props: Props): JSX.Element {
                 ]),
             );
         }
+        return () => { active = false; };
     }, [projectId, projectSubsets]);
 
     useEffect(() => {
