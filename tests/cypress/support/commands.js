@@ -1680,8 +1680,8 @@ Cypress.Commands.add('shapeRotate', (shape, expectedRotateDeg, pressShift = fals
         cy.document().then((doc) => {
             const modShapeIdString = shape.substring(1); // Remove "#" from the shape id string
             const shapeTransformMatrix = decomposeMatrix(doc.getElementById(modShapeIdString).getCTM());
-            cy.get('#cvat_canvas_text_content').should('contain.text', `${shapeTransformMatrix}Â°`);
-            expect(`${shapeTransformMatrix}Â°`).to.be.equal(`${expectedRotateDeg}Â°`);
+            cy.get('#cvat_canvas_text_content').should('contain.text', `${shapeTransformMatrix}°`);
+            expect(`${shapeTransformMatrix}°`).to.be.equal(`${expectedRotateDeg}°`);
         });
         cy.get('#root').trigger('mouseup');
     });
