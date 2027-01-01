@@ -225,8 +225,8 @@ function HeaderComponent(props: Props): JSX.Element {
     const history = useHistory();
     const { pathname } = useLocation();
     const workspacePath = normalizeResourcePath(pathname);
-    const isAnnotation = /^\/tasks\/[^/]+\/jobs\/[^/]+$/.test(workspacePath);
     const { setBreadcrumbTarget, showWorkspaceLinks, setShowWorkspaceLinks } = useHeaderBreadcrumb();
+    const isCompact = !showWorkspaceLinks;
 
     useLayoutEffect(() => {
         // The task breadcrumb chooses the layout based on access to its parent project.
@@ -465,14 +465,14 @@ function HeaderComponent(props: Props): JSX.Element {
     }
 
     return (
-        <Layout.Header className={isAnnotation ? 'cvat-header prismatic-compact' : 'cvat-header prismatic-sidebar'}>
+        <Layout.Header className={isCompact ? 'cvat-header prismatic-compact' : 'cvat-header prismatic-sidebar'}>
             <GlobalHotKeys keyMap={subKeyMap(componentShortcuts, keyMap)} handlers={handlers} />
-            <Link to='/workspace' className='cvat-header-brand' aria-label='PRISMATIC home'>
+            <Link to='/tasks' className='cvat-header-brand' aria-label='PRISMATIC home'>
                 <CVATLogo />
             </Link>
-            {!isAnnotation && <div className='prismatic-sidebar-caption'>Workspace</div>}
+            {!isCompact && <div className='prismatic-sidebar-caption'>Workspace</div>}
             <nav className='cvat-left-header' aria-label='Main navigation'>
-                {!isAnnotation || showWorkspaceLinks ? workspaceLinks.map(({
+                {showWorkspaceLinks ? workspaceLinks.map(({
                     key, label, href, target, rel,
                 }) => (
                     <Button
@@ -481,7 +481,7 @@ function HeaderComponent(props: Props): JSX.Element {
                         className={`cvat-header-${key}-button cvat-header-button`}
                         aria-current={workspacePath === `/${key}` || workspacePath.startsWith(`/${key}/`) ? 'page' : undefined}
                         aria-label={label}
-                        icon={!isAnnotation ? navigationIcons[key] : undefined}
+                        icon={navigationIcons[key]}
                         href={href}
                         target={target}
                         rel={rel}
@@ -553,7 +553,7 @@ function HeaderComponent(props: Props): JSX.Element {
                 <Dropdown
                     trigger={['click']}
                     destroyPopupOnHide
-                    placement={isAnnotation ? 'bottomRight' : 'topRight'}
+                    placement={isCompact ? 'bottomRight' : 'topRight'}
                     menu={{
                         items: menuItems.sort((menuItem1, menuItem2) => menuItem1[1] - menuItem2[1])
                             .map((menuItem) => menuItem[0]),

@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: '0 22 * * *'
   workflow_dispatch:
+    inputs:
+      focused:
+        description: Run the navigation, task and annotation test groups only
+        type: boolean
+        default: false
 
 env:
   CYPRESS_VERIFY_TIMEOUT: 180000 # https://docs.cypress.io/guides/guides/command-line#cypress-verify
@@ -28,8 +33,8 @@ jobs:
             jq -r '.workflow_runs[]? | select((.status == "completed")) | .updated_at' \
             | sort | tail -1)
 
-          last_night_time=$(date +%s -d $last_night_date)
-          last_commit_time=$(date +%s -d $last_commit_date)
+          last_night_time=$(date +%s -d "${last_night_date:-1970-01-01T00:00:00Z}")
+          last_commit_time=$(date +%s -d "$last_commit_date")
 
           echo Last CI-nightly workflow run time: $last_night_date
           echo Last commit time in develop branch: $last_commit_date
@@ -179,23 +184,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        specs:
-          [
-              "actions_tasks",
-              "actions_tasks2",
-              "actions_tasks3",
-              "actions_objects",
-              "actions_objects2",
-              "actions_users",
-              "actions_projects_models",
-              "canvas3d_functionality",
-              "canvas3d_functionality_2",
-              "issues_prs",
-              "issues_prs2",
-              "features",
-              "features2",
-              "audio_workspace"
-          ]
+        specs: ${{ fromJSON(inputs.focused && '["actions_projects_models","actions_tasks","actions_objects"]' || '["actions_tasks","actions_tasks2","actions_tasks3","actions_objects","actions_objects2","actions_users","actions_projects_models","canvas3d_functionality","canvas3d_functionality_2","issues_prs","issues_prs2","features","features2","audio_workspace"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -335,7 +324,7 @@ jobs:
 
   upload_testops_results:
     needs: [unit_testing, e2e_testing]
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && vars.ALLURE_ENDPOINT != '' && vars.ALLURE_PROJECT_ID != '' }}
     permissions:
       actions: read
     uses: $/.github/workflows/upload-testops-results.yml
